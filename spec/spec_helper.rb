@@ -8,9 +8,9 @@ SimpleCov.at_exit do
   SimpleCov.command_name "fork-#{$$}"
   SimpleCov.result.format!
 end
-SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter[
+SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter.new([
   SimpleCov::Formatter::HTMLFormatter,
-]
+])
 SimpleCov.start do
   add_filter 'spec/'
 end
