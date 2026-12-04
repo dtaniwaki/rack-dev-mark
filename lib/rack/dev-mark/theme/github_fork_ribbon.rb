@@ -25,7 +25,7 @@ module Rack
           EOS
 
           div_tag_str = <<-EOS
-<div class="github-fork-ribbon-wrapper #{position}#{fixed}" onClick="this.style.display='none'" title="#{title}"><div class="github-fork-ribbon #{color}"><span class="github-fork-ribbon-text">#{env}</span></div></div>
+<input type="checkbox" id="github-fork-ribbon-toggle" class="github-fork-ribbon-toggle"><div class="github-fork-ribbon-wrapper #{position}#{fixed}" title="#{title}"><label for="github-fork-ribbon-toggle" class="github-fork-ribbon #{color}"><span class="github-fork-ribbon-text">#{env}</span></label></div>
           EOS
 
           html

@@ -8,7 +8,7 @@ describe Rack::DevMark::Theme::GithubForkRibbon do
 <html><head>head<title>title</title><style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.css"}</style>
 <!--[if lt IE 9]>
 <style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.ie.css"}</style>
-<![endif]--></head><body><div class="github-fork-ribbon-wrapper left" onClick="this.style.display='none'" title="rev&#10;time"><div class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></div></div>body</body></html>
+<![endif]--></head><body><input type="checkbox" id="github-fork-ribbon-toggle" class="github-fork-ribbon-toggle"><div class="github-fork-ribbon-wrapper left" title="rev&#10;time"><label for="github-fork-ribbon-toggle" class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></label></div>body</body></html>
       EOS
       s.strip
     end
@@ -22,7 +22,7 @@ describe Rack::DevMark::Theme::GithubForkRibbon do
 <html><head>head<title>title</title><style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.css"}</style>
 <!--[if lt IE 9]>
 <style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.ie.css"}</style>
-<![endif]--></head><body><div class="github-fork-ribbon-wrapper right" onClick="this.style.display='none'" title="rev&#10;time"><div class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></div></div>body</body></html>
+<![endif]--></head><body><input type="checkbox" id="github-fork-ribbon-toggle" class="github-fork-ribbon-toggle"><div class="github-fork-ribbon-wrapper right" title="rev&#10;time"><label for="github-fork-ribbon-toggle" class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></label></div>body</body></html>
         EOS
         s.strip
       end
@@ -37,7 +37,7 @@ describe Rack::DevMark::Theme::GithubForkRibbon do
 <html><head>head<title>title</title><style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.css"}</style>
 <!--[if lt IE 9]>
 <style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.ie.css"}</style>
-<![endif]--></head><body><div class="github-fork-ribbon-wrapper left" onClick="this.style.display='none'" title="rev&#10;time"><div class="github-fork-ribbon orange"><span class="github-fork-ribbon-text">env</span></div></div>body</body></html>
+<![endif]--></head><body><input type="checkbox" id="github-fork-ribbon-toggle" class="github-fork-ribbon-toggle"><div class="github-fork-ribbon-wrapper left" title="rev&#10;time"><label for="github-fork-ribbon-toggle" class="github-fork-ribbon orange"><span class="github-fork-ribbon-text">env</span></label></div>body</body></html>
         EOS
         s.strip
       end
@@ -52,12 +52,17 @@ describe Rack::DevMark::Theme::GithubForkRibbon do
 <html><head>head<title>title</title><style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.css"}</style>
 <!--[if lt IE 9]>
 <style>#{read_stylesheet "github-fork-ribbon-css/gh-fork-ribbon.ie.css"}</style>
-<![endif]--></head><body><div class="github-fork-ribbon-wrapper left fixed" onClick="this.style.display='none'" title="rev&#10;time"><div class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></div></div>body</body></html>
+<![endif]--></head><body><input type="checkbox" id="github-fork-ribbon-toggle" class="github-fork-ribbon-toggle"><div class="github-fork-ribbon-wrapper left fixed" title="rev&#10;time"><label for="github-fork-ribbon-toggle" class="github-fork-ribbon red"><span class="github-fork-ribbon-text">env</span></label></div>body</body></html>
         EOS
         s.strip
       end
 
       subject { Rack::DevMark::Theme::GithubForkRibbon.new(fixed: true) }
     end
+  end
+  it "does not contain inline event handlers for CSP compliance" do
+    src = '<html><head><title>title</title></head><body>body</body></html>'
+    result = described_class.new.insert_into(src, 'env', revision: 'rev', timestamp: 'time')
+    expect(result).not_to match(/\sonclick=/i)
   end
 end

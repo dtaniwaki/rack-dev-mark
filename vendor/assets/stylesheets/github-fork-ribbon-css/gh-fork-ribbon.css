@@ -4,6 +4,8 @@
   position: absolute;
 
   /* Add a bit of padding to give some substance outside the "stitching" */
+  margin: 0;
+  max-width: none;
   padding: 2px 0;
 
   /* Set the base colour */
@@ -158,4 +160,12 @@
   -ms-transform: rotate(-45deg);
   -o-transform: rotate(-45deg);
   transform: rotate(-45deg);
+}
+
+input.github-fork-ribbon-toggle {
+  display: none !important;
+}
+
+.github-fork-ribbon-toggle:checked + .github-fork-ribbon-wrapper {
+  display: none;
 }
